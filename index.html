@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kas Usaha - POS & Cash Flow</title>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+ 
+  <!-- Screen Login -->
+  <div id="login-screen" class="hidden">
+    <div class="login-card">
+      <div class="brand-icon-login">
+        <img src="assets/logo karta.jpeg"  >
+      </div>
+      <h2>SILAKAN LOGIN</h2>
+      <p>System pencatatan keuangan <br> Karang taruna kidang maju.</p>
+      
+      <form onsubmit="Auth.handleLogin(event)">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="Masukkan username" required autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Masukan Password" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary style-full">Masuk Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="hidden">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="assets/logo karta.jpeg" alt="">
+      </div>
+      <div class="brand-info">
+        <h1>Kas Usaha</h1>
+        <span>Karang Taruna Leuwikidang</span>
+      </div>
+    </div>
+
+   
+
+    <nav id="side-nav"></nav>
+
+    <div class="sidebar-footer">
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span>Dibuat Oleh: Muftinurulhikam01</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main id="content" class="hidden">
+    <div id="topbar">
+      <!-- Tombol Hamburger khusus HP -->
+      <button class="btn-hamburger" onclick="app.toggleSidebar()">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="search-bar">
+        <i data-lucide="search"></i>
+        <input type="text" placeholder="Cari transaksi, produk, atau kasbon..." />
+        <span class="kbd-shortcut">⌘K</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="status-pill">
+          <span class="status-dot"></span> Online • Printer Siap
+        </div>
+        <button class="btn btn-outline small">
+          <i data-lucide="printer"></i> Cetak Rekap
+        </button>
+        <button class="btn btn-primary small" onclick="app.navigate('transaksi')">
+          <i data-lucide="plus-circle"></i> Transaksi Baru
+        </button>
+        <button id="btn-logout" class="btn btn-ghost icon-only" title="Keluar">
+          <i data-lucide="log-out"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic View Loader -->
+    <div id="view"></div>
+  </main>
+
+  <!-- Navigation Mobile (Bottom Bar khusus HP) -->
+  <nav id="bottom-nav"></nav>
+
+ <!-- Pastikan utils & storage dimuat sebelum modul halaman -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/transaksi.js"></script>
+  <script src="js/pages/produk.js"></script>
+  <script src="js/pages/kasbon.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

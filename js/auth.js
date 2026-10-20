@@ -1,0 +1,70 @@
+// js/auth.js
+
+const Auth = {
+  isLoggedIn() {
+    return localStorage.getItem("is_logged_in") === "true";
+  },
+
+  checkAuth() {
+    const loginScreen = document.getElementById("login-screen");
+    const sidebar = document.getElementById("sidebar");
+    const content = document.getElementById("content");
+
+    if (this.isLoggedIn()) {
+      if (loginScreen) loginScreen.classList.add("hidden");
+      if (sidebar) sidebar.classList.remove("hidden");
+      if (content) content.classList.remove("hidden");
+    } else {
+      if (loginScreen) loginScreen.classList.remove("hidden");
+      if (sidebar) sidebar.classList.add("hidden");
+      if (content) content.classList.add("hidden");
+    }
+  },
+
+  handleLogin(e) {
+    e.preventDefault();
+    const usernameInput = document.getElementById("login-username");
+    const passwordInput = document.getElementById("login-password");
+
+    const user = usernameInput ? usernameInput.value.trim() : "";
+    const pass = passwordInput ? passwordInput.value.trim() : "";
+
+    // Contoh validasi login sederhana
+    if (user === "admin" && pass === "123456") {
+      localStorage.setItem("is_logged_in", "true");
+
+      // Dikosongkan/dihapus langsung dari kolom input
+      if (usernameInput) usernameInput.value = "";
+      if (passwordInput) passwordInput.value = "";
+
+      this.checkAuth();
+      if (window.app) {
+        window.app.navigate("dashboard");
+      }
+    } else {
+      alert("Username atau Password salah! (Default: admin / 123456)");
+    }
+  },
+
+  handleLogout() {
+    if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
+      localStorage.removeItem("is_logged_in");
+
+      // Pastikan kolom input bersih saat kembali ke layar login
+      const usernameInput = document.getElementById("login-username");
+      const passwordInput = document.getElementById("login-password");
+      if (usernameInput) usernameInput.value = "";
+      if (passwordInput) passwordInput.value = "";
+
+      this.checkAuth();
+    }
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.Auth = Auth;
+  const btnLogout = document.getElementById("btn-logout");
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => Auth.handleLogout());
+  }
+});
