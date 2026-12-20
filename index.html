@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kas Karang Taruna</title>
+  <title>Kas Usaha - POS & Cash Flow</title>
 
   <!-- Google Fonts & Lucide Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,6 +66,44 @@
 
   <!-- Main Content Area -->
   <main id="content" class="hidden">
+
+
+<!-- DEMO MODE NOTICE -->
+<div
+  id="demo-banner"
+  hidden
+  style="
+    margin: 12px 16px;
+    padding: 12px 16px;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    border-radius: 10px;
+    color: #075985;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  "
+>
+  <div>
+    <strong>DEMO MODE</strong>
+    <div style="font-size: 12px;">
+      Kamu sedang menggunakan data simulasi.
+      Perubahan tidak memengaruhi data aplikasi normal.
+    </div>
+  </div>
+
+  <button
+    class="btn btn-outline small"
+    onclick="DB.resetDemo()"
+  >
+    Reset Data Demo
+  </button>
+</div>
+<!-- DEMO MODE NOTICE -->
+
+
     <div id="topbar">
       <!-- Tombol Hamburger khusus HP -->
       <button class="btn-hamburger" onclick="app.toggleSidebar()">
