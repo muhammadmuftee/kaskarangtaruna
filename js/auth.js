@@ -59,30 +59,32 @@ const Auth = {
     }
   },
 
-  handleLogout() {
+ 
+handleLogout() {
 
-    // Keluar dari demo tanpa menghapus sesi aplikasi normal
-    if (window.DEMO_MODE) {
-      if (confirm("Keluar dari mode demo?")) {
-        window.location.href = window.location.pathname;
-      }
+  if (window.DEMO_MODE) {
+    if (confirm("Keluar dari Demo Mode?")) {
 
-      return;
+      // Coba tutup tab demo
+      window.close();
+
+      // Jika browser menolak, kembali ke halaman sebelumnya
+      setTimeout(() => {
+        if (!window.closed) {
+          window.history.back();
+        }
+      }, 300);
     }
 
-    if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
-
-      localStorage.removeItem("is_logged_in");
-
-      const usernameInput = document.getElementById("login-username");
-      const passwordInput = document.getElementById("login-password");
-
-      if (usernameInput) usernameInput.value = "";
-      if (passwordInput) passwordInput.value = "";
-
-      this.checkAuth();
-    }
+    return;
   }
+
+  if (confirm("Apakah Anda yakin ingin keluar dari aplikasi?")) {
+    localStorage.removeItem("is_logged_in");
+    this.checkAuth();
+  }
+}
+
 
 };
 
